@@ -1,0 +1,149 @@
+:root {
+  --bg-accent: radial-gradient(circle at top right, rgba(14, 116, 144, 0.18), transparent 32%), linear-gradient(135deg, #f2fbff 0%, #eef8f3 50%, #e1f1ea 100%);
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(15, 76, 92, 0.12);
+  --text: #13313f;
+  --muted: #64808d;
+  --primary: #0f8293;
+  --accent: #1c9f6c;
+  --danger: #d64545;
+  --shadow: 0 18px 50px rgba(18, 61, 80, 0.12);
+}
+
+body.dark {
+  --bg-accent: radial-gradient(circle at top right, rgba(28, 159, 108, 0.18), transparent 32%), linear-gradient(145deg, #09151d 0%, #0c202b 50%, #0d1620 100%);
+  --panel: rgba(8, 28, 38, 0.9);
+  --panel-border: rgba(138, 195, 207, 0.12);
+  --text: #edf9ff;
+  --muted: #96acb7;
+  --primary: #2ab0c6;
+  --accent: #3fc48a;
+  --danger: #ff7a7a;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background: var(--bg-accent);
+}
+button, input, select { font: inherit; }
+
+.app-shell { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
+.sidebar {
+  padding: 28px 22px;
+  background: rgba(10, 42, 53, 0.9);
+  color: #effcff;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand-panel, .invoice-brand, .topbar, .panel-heading, .split, .invoice-header, .invoice-meta, .form-actions, .header-actions, .total-bar, .total-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-panel h1, .topbar h2, .panel h3, .invoice-card h3 { margin: 0; font-family: "Space Grotesk", sans-serif; }
+.brand-logo-wrap, .brand-logo, .invoice-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: linear-gradient(135deg, rgba(42, 176, 198, 0.25), rgba(63, 196, 138, 0.35));
+}
+.brand-logo.placeholder, .invoice-logo.placeholder { display: grid; place-items: center; font-weight: 800; letter-spacing: 0.12em; }
+.hidden { display: none; }
+.eyebrow, .detail-title { margin: 0 0 6px; color: var(--muted); font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.menu { display: flex; flex-direction: column; gap: 8px; }
+.menu-link, .ghost-button, .primary-button {
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.menu-link { text-align: left; padding: 14px 16px; background: transparent; color: #effcff; }
+.menu-link.active, .menu-link:hover { background: rgba(255, 255, 255, 0.12); }
+.sidebar-card, .panel, .summary-card, .invoice-card {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+}
+.sidebar-card { padding: 16px; border-radius: 22px; color: #effcff; }
+.content { padding: 26px; display: flex; flex-direction: column; gap: 22px; }
+.page-section { display: none; flex-direction: column; gap: 22px; }
+.page-section.active { display: flex; }
+.card-grid { display: grid; gap: 20px; }
+.summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.two-column, .sale-product-row, .invoice-columns, .invoice-footer, .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.summary-card, .panel, .invoice-card { border-radius: 26px; padding: 22px; }
+.summary-card strong { display: block; margin-top: 10px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.stack-form, .stack-list, .invoice-list, .product-grid { display: flex; flex-direction: column; gap: 14px; }
+.full-span { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 8px; }
+.field-label { font-size: 0.95rem; font-weight: 600; }
+input, select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+}
+body.dark input, body.dark select { background: rgba(255, 255, 255, 0.06); }
+.primary-button, .ghost-button { padding: 12px 16px; }
+.primary-button { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
+.ghost-button { background: rgba(15, 130, 147, 0.1); color: var(--text); }
+.primary-button:hover, .ghost-button:hover, .menu-link:hover { transform: translateY(-1px); }
+.product-grid { margin-bottom: 20px; }
+.product-card, .list-row, .sale-line, .stock-item {
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.45);
+  display: grid;
+  gap: 10px;
+}
+.product-card { grid-template-columns: 72px 1fr auto; align-items: center; }
+.product-card img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+.badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+.badge.safe { background: rgba(28, 159, 108, 0.14); color: var(--accent); }
+.badge.low { background: rgba(214, 69, 69, 0.12); color: var(--danger); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 12px; border-bottom: 1px solid var(--panel-border); text-align: left; }
+.search-input { max-width: 260px; }
+.sale-line { grid-template-columns: 1fr auto auto; align-items: center; }
+.total-bar, .total-box { padding: 16px 18px; border-radius: 18px; background: rgba(15, 130, 147, 0.08); font-weight: 700; }
+.invoice-meta { flex-direction: column; align-items: flex-end; color: var(--muted); }
+.scan-pay { justify-self: end; text-align: center; }
+.qr-image {
+  width: 140px;
+  height: 140px;
+  border-radius: 16px;
+  background: #fff;
+  padding: 10px;
+  border: 1px solid var(--panel-border);
+}
+.empty-state { padding: 22px; border: 1px dashed var(--panel-border); border-radius: 20px; color: var(--muted); }
+.text-button, .danger-button { border: 0; background: transparent; cursor: pointer; color: var(--primary); font-weight: 700; }
+.danger-button { color: var(--danger); }
+
+@media (max-width: 1024px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: relative; height: auto; }
+  .summary-grid, .two-column, .sale-product-row, .invoice-columns, .invoice-footer, .form-grid { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .content, .sidebar { padding: 18px; }
+  .product-card, .sale-line { grid-template-columns: 1fr; }
+}
